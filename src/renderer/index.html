@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>mcp2web</title>
+  <link rel="stylesheet" href="./styles.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="chrome">
+    <div id="toolbar">
+      <div id="nav-controls">
+        <button id="back-btn" class="nav-btn" title="Back" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="forward-btn" class="nav-btn" title="Forward" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="address-bar">
+        <div id="protocol-badge">mcp2web</div>
+        <input type="text" id="url-input" placeholder="server/path" spellcheck="false" autocomplete="off" />
+        <button id="go-btn" title="Navigate">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul id="autocomplete-list"></ul>
+      </div>
+      <button id="connect-btn" title="Connect to server">
+        <span class="connect-dot"></span>
+        <span class="connect-label">Connect</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="workspace">
+    <aside id="sidebar">
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span class="section-icon">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          <span>Resources</span>
+        </div>
+        <ul id="resource-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span class="section-icon">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2L2 6V14H6V10H10V14H14V6L8 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Tools</span>
+        </div>
+        <ul id="tool-list"></ul>
+      </div>
+      <div id="sidebar-empty">
+        <p>No server connected</p>
+      </div>
+    </aside>
+
+    <main id="content">
+      <div id="welcome-screen">
+        <div class="welcome-inner">
+          <div class="welcome-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="8" width="40" height="32" rx="4" stroke="url(#wg)" stroke-width="2.5"/>
+              <path d="M4 16h40" stroke="url(#wg)" stroke-width="2.5"/>
+              <circle cx="10" cy="12" r="1.5" fill="#818cf8"/>
+              <circle cx="15" cy="12" r="1.5" fill="#c084fc"/>
+              <circle cx="20" cy="12" r="1.5" fill="#fb923c"/>
+              <path d="M14 28l5-6 5 6" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 28l5-8 5 8" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs><linearGradient id="wg" x1="4" y1="8" x2="44" y2="40"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h1 class="welcome-title">mcp2web</h1>
+          <p>Connect to an MCP server to browse its web interface.</p>
+        </div>
+      </div>
+      <iframe id="content-frame" sandbox="allow-scripts allow-forms"></iframe>
+    </main>
+  </div>
+
+  <footer id="status-bar">
+    <div id="status-left">
+      <span id="status-dot"></span>
+      <span id="status-text">Disconnected</span>
+    </div>
+    <div id="status-right">
+      <span id="status-uri"></span>
+    </div>
+  </footer>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

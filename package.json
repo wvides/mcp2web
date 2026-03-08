@@ -1,0 +1,19 @@
+{
+  "name": "mcp2web-browser",
+  "version": "1.0.0",
+  "description": "Electron mini-browser for mcp2web MCP servers",
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc && cp -r src/renderer dist/",
+    "start": "electron dist/main/main.js",
+    "dev": "npm run build && npm start"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "electron": "^35.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
